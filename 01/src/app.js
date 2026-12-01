@@ -12,6 +12,7 @@ fileProcessor.process('../demo-input.txt', lineProcessor, values)
         console.error(err);
     });
 
+// Multiply the most common 3 ids together
 function solution1(values) {
     // Convert to a descending sorted array based on the count
     valArr = Object.entries(values).sort((a, b) => b[1] - a[1]);
@@ -19,6 +20,7 @@ function solution1(values) {
     console.log("Solution 1: " + result);
 }
 
+// Multiply the least common 3 ids together
 function solution2(values) {
     // Convert to an ascending sorted array based on the count
     valArr = Object.entries(values).sort((a, b) => a[1] - b[1]);
