@@ -13,16 +13,26 @@ fileProcessor.process('../demo-input.txt', lineProcessor, values)
     });
 
 function solution1(values) {
-    // Convert to a sorted array based on the count
+    // Convert to a descending sorted array based on the count
     valArr = Object.entries(values).sort((a, b) => b[1] - a[1]);
+    result = tallyTop3(valArr)
+    console.log("Solution 1: " + result);
+}
+
+function solution2(values) {
+    // Convert to an ascending sorted array based on the count
+    valArr = Object.entries(values).sort((a, b) => a[1] - b[1]);
+    result = tallyTop3(valArr)
+    console.log("Solution 2: " + result);
+}
+
+// Reads the top 3 item ids and multiplies them together.
+function tallyTop3(valArr) {
     result = 1;
     // convert "key" to a number and multiply the top 3
     for (let i = 0; i < 3; i++) {
         result *= parseInt(valArr[i], 10)
     }
-    console.log("Solution 1: " + result);
-}
+    return result;
 
-function solution2(values) {
-    console.log("Solution 2: ");
 }
